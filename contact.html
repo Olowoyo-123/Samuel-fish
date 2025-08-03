@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Maison Élégance - Contact / Location</title>
+  <link href="https://fonts.googleapis.com/css2?family=Lato&family=Playfair+Display&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .map-container {
+      max-width: 900px;
+      height: 400px;
+      margin: 2rem auto;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 12px rgba(90, 26, 26, 0.15);
+    }
+    .contact-info {
+      max-width: 900px;
+      margin: 1rem auto 3rem;
+      font-family: 'Lato', sans-serif;
+      color: #3a2c2c;
+      line-height: 1.5;
+    }
+    .social-links {
+      display: flex;
+      justify-content: center;
+      gap: 1.5rem;
+      margin-top: 1rem;
+    }
+    .social-links a {
+      color: #5a1a1a;
+      font-size: 1.5rem;
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+    .social-links a:hover {
+      color: #d4af37;
+    }
+  </style>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+</head>
+<body>
+  <header class="header">
+    <nav class="nav">
+      <div class="logo">Maison Élégance</div>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="menu.html">Menu</a></li>
+        <li><a href="wine.html">Wine &amp; Pairings</a></li>
+        <li><a href="reservation.html">Reservation</a></li>
+        <li><a href="chef.html">Meet the Chef</a></li>
+        <li><a href="ai.html">AI Concierge</a></li>
+        <li><a href="profile.html">Profile</a></li>
+        <li><a href="contact.html" class="active">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="contact-page">
+    <section class="map-container" aria-label="Restaurant Location Map">
+      <iframe
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3153.019927927927!2d-122.4194154846813!3d37.77492977975944!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8085809c5f1f1f1f%3A0x123456789abcdef!2sMaison%20Élégance!5e0!3m2!1sen!2sus!4v1680000000000!5m2!1sen!2sus"
+        width="100%"
+        height="100%"
+        style="border:0;"
+        allowfullscreen=""
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+        title="Maison Élégance Location"
+      ></iframe>
+    </section>
+
+    <section class="contact-info">
+      <h2>Contact & Event Hosting</h2>
+      <p>For inquiries, reservations, or event hosting, please reach out to us:</p>
+      <ul>
+        <li><strong>Phone:</strong> +1 (555) 123-4567</li>
+        <li><strong>Email:</strong> contact@maison-elegance.com</li>
+        <li><strong>Address:</strong> 123 Gourmet St, San Francisco, CA 94103</li>
+      </ul>
+
+      <div class="social-links" aria-label="Social media links">
+        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+      </div>
+    </section>
+
+    <button class="ai-assistant-button" aria-label="AI Assistant">
+      <svg xmlns="http://www.w3.org/2000/svg" fill="gold" viewBox="0 0 24 24" width="32" height="32">
+        <path d="M12 2a10 10 0 1 0 10 10A10.011 10.011 0 0 0 12 2zm1 15h-2v-2h2zm0-4h-2V7h2z"/>
+      </svg>
+    </button>
+  </main>
+
+  <footer class="footer">
+    <p>© 2024 Maison Élégance. All rights reserved.</p>
+  </footer>
+</body>
+</html>

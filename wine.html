@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Maison Élégance - Wine &amp; Pairings</title>
+  <link href="https://fonts.googleapis.com/css2?family=Lato&family=Playfair+Display&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="header">
+    <nav class="nav">
+      <div class="logo">Maison Élégance</div>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="menu.html">Menu</a></li>
+        <li><a href="wine.html" class="active">Wine &amp; Pairings</a></li>
+        <li><a href="reservation.html">Reservation</a></li>
+        <li><a href="chef.html">Meet the Chef</a></li>
+        <li><a href="ai.html">AI Concierge</a></li>
+        <li><a href="profile.html">Profile</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="wine-page">
+    <section class="wine-list">
+      <h2>Our Wine List</h2>
+      <ul>
+        <li><strong>Château Margaux 2015</strong> - Bordeaux, France - Full-bodied red with notes of blackberry and cedar.</li>
+        <li><strong>Meursault 2018</strong> - Burgundy, France - Rich white with buttery and nutty flavors.</li>
+        <li><strong>Champagne Bollinger</strong> - Champagne, France - Crisp sparkling with hints of apple and brioche.</li>
+      </ul>
+    </section>
+
+    <section class="wine-pairing-tool">
+      <h2>AI Pairing Tool</h2>
+      <form id="pairing-form">
+        <label for="dish-select">Select a Dish:</label>
+        <select id="dish-select" name="dish">
+          <option value="">-- Choose a dish --</option>
+          <option value="duck">Seared Duck Breast</option>
+          <option value="bouillabaisse">Bouillabaisse</option>
+          <option value="souffle">Chocolate Soufflé</option>
+        </select>
+        <button type="submit">Get Wine Suggestion</button>
+      </form>
+      <div id="pairing-result" aria-live="polite" style="margin-top:1rem; font-style: italic;"></div>
+    </section>
+
+    <section class="wine-education">
+      <h2>Wine Education</h2>
+      <p>Discover the origins, taste profiles, and pairing tips for our curated wine selection. Our sommelier is here to guide you through the nuances of each bottle.</p>
+    </section>
+
+    <button class="ai-assistant-button" aria-label="AI Assistant">
+      <svg xmlns="http://www.w3.org/2000/svg" fill="gold" viewBox="0 0 24 24" width="32" height="32">
+        <path d="M12 2a10 10 0 1 0 10 10A10.011 10.011 0 0 0 12 2zm1 15h-2v-2h2zm0-4h-2V7h2z"/>
+      </svg>
+    </button>
+  </main>
+
+  <footer class="footer">
+    <p>© 2024 Maison Élégance. All rights reserved.</p>
+  </footer>
+
+  <script>
+    // Placeholder AI pairing tool logic
+    document.getElementById('pairing-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const dish = document.getElementById('dish-select').value;
+      const resultDiv = document.getElementById('pairing-result');
+      let suggestion = '';
+      switch(dish) {
+        case 'duck':
+          suggestion = 'We recommend a full-bodied red like Château Margaux 2015.';
+          break;
+        case 'bouillabaisse':
+          suggestion = 'A crisp white such as Meursault 2018 pairs beautifully.';
+          break;
+        case 'souffle':
+          suggestion = 'Try a sparkling Champagne Bollinger to complement the dessert.';
+          break;
+        default:
+          suggestion = 'Please select a dish to get a wine suggestion.';
+      }
+      resultDiv.textContent = suggestion;
+    });
+  </script>
+</body>
+</html>

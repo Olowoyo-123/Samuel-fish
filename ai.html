@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Maison Élégance - AI Concierge</title>
+  <link href="https://fonts.googleapis.com/css2?family=Lato&family=Playfair+Display&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .chat-container {
+      max-width: 800px;
+      margin: 2rem auto;
+      background: #f9f1e7;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(90, 26, 26, 0.15);
+      display: flex;
+      flex-direction: column;
+      height: 600px;
+    }
+    .chat-header {
+      background: #5a1a1a;
+      color: #d4af37;
+      padding: 1rem;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      border-top-left-radius: 12px;
+      border-top-right-radius: 12px;
+    }
+    .chat-messages {
+      flex: 1;
+      padding: 1rem;
+      overflow-y: auto;
+      font-family: 'Lato', sans-serif;
+      font-size: 1rem;
+      color: #3a2c2c;
+    }
+    .chat-input-area {
+      display: flex;
+      border-top: 1px solid #ccc;
+      padding: 0.5rem;
+      background: #fff;
+      border-bottom-left-radius: 12px;
+      border-bottom-right-radius: 12px;
+    }
+    .chat-input {
+      flex: 1;
+      padding: 0.5rem;
+      font-size: 1rem;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-family: 'Lato', sans-serif;
+    }
+    .chat-send-button {
+      background: #d4af37;
+      border: none;
+      color: #5a1a1a;
+      font-weight: 700;
+      padding: 0 1rem;
+      margin-left: 0.5rem;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+    .chat-send-button:hover {
+      background: #b38f2f;
+    }
+    .message {
+      margin-bottom: 1rem;
+      max-width: 70%;
+      padding: 0.5rem 1rem;
+      border-radius: 12px;
+      clear: both;
+    }
+    .message.user {
+      background: #d4af37;
+      color: #5a1a1a;
+      align-self: flex-end;
+      border-bottom-right-radius: 0;
+    }
+    .message.bot {
+      background: #5a1a1a;
+      color: #f9f1e7;
+      align-self: flex-start;
+      border-bottom-left-radius: 0;
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <nav class="nav">
+      <div class="logo">Maison Élégance</div>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="menu.html">Menu</a></li>
+        <li><a href="wine.html">Wine &amp; Pairings</a></li>
+        <li><a href="reservation.html">Reservation</a></li>
+        <li><a href="chef.html">Meet the Chef</a></li>
+        <li><a href="ai.html" class="active">AI Concierge</a></li>
+        <li><a href="profile.html">Profile</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <div class="chat-container" role="region" aria-label="AI Concierge Chat">
+      <div class="chat-header">AI Maître D’ Concierge</div>
+      <div class="chat-messages" id="chat-messages" aria-live="polite" aria-relevant="additions"></div>
+      <form id="chat-form" class="chat-input-area" aria-label="Send message form">
+        <input type="text" id="chat-input" class="chat-input" placeholder="Ask me anything..." autocomplete="off" required />
+        <button type="submit" class="chat-send-button">Send</button>
+      </form>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <p>© 2024 Maison Élégance. All rights reserved.</p>
+  </footer>
+
+  <script>
+    const chatForm = document.getElementById('chat-form');
+    const chatInput = document.getElementById('chat-input');
+    const chatMessages = document.getElementById('chat-messages');
+
+    function appendMessage(text, sender) {
+      const msgDiv = document.createElement('div');
+      msgDiv.classList.add('message', sender);
+      msgDiv.textContent = text;
+      chatMessages.appendChild(msgDiv);
+      chatMessages.scrollTop = chatMessages.scrollHeight;
+    }
+
+    // Initial greeting
+    appendMessage("Bonsoir, how may I assist you tonight?", 'bot');
+
+    chatForm.addEventListener('submit', function(e) {
+      e.preventDefault();
+      const userText = chatInput.value.trim();
+      if (!userText) return;
+      appendMessage(userText, 'user');
+      chatInput.value = '';
+
+      // Placeholder AI response logic
+      setTimeout(() => {
+        let response = "I'm here to help with your dining experience. Please ask me about menu, reservations, or wine pairings.";
+        if (userText.toLowerCase().includes('dessert')) {
+          response = "Tonight's best dessert is our Chocolate Soufflé, light and rich with a dark chocolate center.";
+        } else if (userText.toLowerCase().includes('reservation')) {
+          response = "I can help you book a table. Please visit the Reservation page or tell me your preferred date and time.";
+        } else if (userText.toLowerCase().includes('wine')) {
+          response = "I recommend pairing your dish with Château Margaux 2015 for a full-bodied red experience.";
+        }
+        appendMessage(response, 'bot');
+      }, 1000);
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Maison Élégance - Gourmet Restaurant</title>
+  <link href="https://fonts.googleapis.com/css2?family=Lato&family=Playfair+Display&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="header">
+    <nav class="nav">
+      <div class="logo">Maison Élégance</div>
+      <ul class="nav-links">
+        <li><a href="#">Home</a></li>
+        <li><a href="#">Menu</a></li>
+        <li><a href="#">Wine &amp; Pairings</a></li>
+        <li><a href="#">Reservation</a></li>th
+        <li><a href="#">Meet the Chef</a></li>
+        <li><a href="#">AI Concierge</a></li>
+        <li><a href="#">Profile</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-content">
+        <h1>Bienvenue à Maison Élégance</h1>
+        <p class="hero-intro">Bonsoir, how may I serve you tonight?</p>
+      </div>
+      <div class="hero-image"></div>
+    </section>
+
+    <section class="featured-dishes">
+      <h2>Chef’s Picks</h2>
+      <div class="dishes-grid">
+        <article class="dish-card">
+          <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=600&q=80" alt="Seared Duck Breast" />
+          <h3>Seared Duck Breast</h3>
+          <p>With cherry reduction and seasonal vegetables</p>
+        </article>
+        <article class="dish-card">
+          <img src="https://images.unsplash.com/photo-1543352634-1b7a1a0a1a1a?auto=format&fit=crop&w=600&q=80" alt="Bouillabaisse" />
+          <h3>Bouillabaisse</h3>
+          <p>Traditional Provençal fish stew with saffron broth</p>
+        </article>
+        <article class="dish-card">
+          <img src="https://images.unsplash.com/photo-1525755662778-989d0524087e?auto=format&fit=crop&w=600&q=80" alt="Chocolate Soufflé" />
+          <h3>Chocolate Soufflé</h3>
+          <p>Light and airy with a rich dark chocolate center</p>
+        </article>
+      </div>
+    </section>
+
+    <button class="ai-assistant-button" aria-label="AI Assistant">
+      <svg xmlns="http://www.w3.org/2000/svg" fill="gold" viewBox="0 0 24 24" width="32" height="32">
+        <path d="M12 2a10 10 0 1 0 10 10A10.011 10.011 0 0 0 12 2zm1 15h-2v-2h2zm0-4h-2V7h2z"/>
+      </svg>
+    </button>
+  </main>
+
+  <footer class="footer">
+    <p>© 2024 Maison Élégance. All rights reserved.</p>
+  </footer>
+
+  <script>
+    // Improved parallax scroll effect for hero image
+    window.addEventListener('scroll', () => {
+      const heroImage = document.querySelector('.hero-image');
+      const scrollPosition = window.pageYOffset;
+      // Adjust background position with offset to create parallax effect
+      heroImage.style.backgroundPosition = `center ${scrollPosition * 0.5}px`;
+    });
+  </script>
+</body>
+</html>

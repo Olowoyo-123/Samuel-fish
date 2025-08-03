@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Maison Élégance - Menu</title>
+  <link href="https://fonts.googleapis.com/css2?family=Lato&family=Playfair+Display&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="header">
+    <nav class="nav">
+      <div class="logo">Maison Élégance</div>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="menu.html" class="active">Menu</a></li>
+        <li><a href="wine.html">Wine &amp; Pairings</a></li>
+        <li><a href="reservation.html">Reservation</a></li>
+        <li><a href="chef.html">Meet the Chef</a></li>
+        <li><a href="ai.html">AI Concierge</a></li>
+        <li><a href="profile.html">Profile</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="menu-page">
+    <section class="menu-filters">
+      <h2>Filter Menu</h2>
+      <form id="filter-form">
+        <label for="course">Course:</label>
+        <select id="course" name="course">
+          <option value="">All</option>
+          <option value="appetizer">Appetizer</option>
+          <option value="main">Main Course</option>
+          <option value="dessert">Dessert</option>
+        </select>
+
+        <label for="diet">Dietary:</label>
+        <select id="diet" name="diet">
+          <option value="">All</option>
+          <option value="vegetarian">Vegetarian</option>
+          <option value="vegan">Vegan</option>
+          <option value="gluten-free">Gluten-Free</option>
+          <option value="allergy-free">Allergy-Free</option>
+        </select>
+
+        <label for="ingredient">Ingredient:</label>
+        <input type="text" id="ingredient" name="ingredient" placeholder="Search ingredient" />
+
+        <button type="submit">Apply Filters</button>
+      </form>
+    </section>
+
+    <section class="menu-dishes">
+      <h2>Our Dishes</h2>
+      <div class="dishes-grid">
+        <article class="dish-card" tabindex="0" aria-describedby="desc1">
+          <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=600&q=80" alt="Seared Duck Breast" />
+          <h3>Seared Duck Breast</h3>
+          <p id="desc1" class="chef-note">Cherry reduction, seasonal vegetables, and a touch of lavender.</p>
+        </article>
+        <article class="dish-card" tabindex="0" aria-describedby="desc2">
+          <img src="https://images.unsplash.com/photo-1543352634-1b7a1a0a1a1a?auto=format&fit=crop&w=600&q=80" alt="Bouillabaisse" />
+          <h3>Bouillabaisse</h3>
+          <p id="desc2" class="chef-note">Traditional Provençal fish stew with saffron broth and fresh herbs.</p>
+        </article>
+        <article class="dish-card" tabindex="0" aria-describedby="desc3">
+          <img src="https://images.unsplash.com/photo-1525755662778-989d0524087e?auto=format&fit=crop&w=600&q=80" alt="Chocolate Soufflé" />
+          <h3>Chocolate Soufflé</h3>
+          <p id="desc3" class="chef-note">Light and airy with a rich dark chocolate center, served with crème anglaise.</p>
+        </article>
+      </div>
+    </section>
+
+    <button class="ai-assistant-button" aria-label="AI Assistant">
+      <svg xmlns="http://www.w3.org/2000/svg" fill="gold" viewBox="0 0 24 24" width="32" height="32">
+        <path d="M12 2a10 10 0 1 0 10 10A10.011 10.011 0 0 0 12 2zm1 15h-2v-2h2zm0-4h-2V7h2z"/>
+      </svg>
+    </button>
+  </main>
+
+  <footer class="footer">
+    <p>© 2024 Maison Élégance. All rights reserved.</p>
+  </footer>
+
+  <script>
+    // Placeholder for filter form functionality
+    document.getElementById('filter-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      alert('Filter functionality to be implemented.');
+    });
+  </script>
+</body>
+</html>
